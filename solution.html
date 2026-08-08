@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MailMind - AI Email Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+
+            <div>
+                <h2>MailMind</h2>
+                <span>AI Email Assistant</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <button class="nav-item active">
+                <span>📥</span>
+                Inbox
+            </button>
+
+            <button class="nav-item">
+                <span>⭐</span>
+                Important
+            </button>
+
+            <button class="nav-item">
+                <span>✅</span>
+                Tasks
+            </button>
+
+            <button class="nav-item">
+                <span>📅</span>
+                Calendar
+            </button>
+
+            <button class="nav-item">
+                <span>🛡️</span>
+                Security
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="ai-status">
+                <div class="status-dot"></div>
+
+                <div>
+                    <strong>AI Online</strong>
+                    <small>Gemini Intelligence</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>AI Email Assistant</h1>
+                <p>Turn your inbox into actionable intelligence.</p>
+            </div>
+
+            <div class="header-badge">
+                ✨ Gemini Powered
+            </div>
+
+        </header>
+
+
+        <section class="workspace">
+
+            <!-- EMAIL INPUT -->
+
+            <div class="email-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Analyze Email</h2>
+                        <p>Paste an email and let AI handle the rest.</p>
+                    </div>
+
+                    <button id="sampleBtn" class="secondary-btn">
+                        Try Sample
+                    </button>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Subject</label>
+
+                    <input
+                        id="subject"
+                        type="text"
+                        placeholder="Email subject..."
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Sender</label>
+
+                    <input
+                        id="sender"
+                        type="text"
+                        placeholder="sender@example.com"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Recipient</label>
+
+                    <input
+                        id="recipient"
+                        type="text"
+                        placeholder="you@example.com"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Email Body</label>
+
+                    <textarea
+                        id="body"
+                        placeholder="Paste the email content here..."
+                    ></textarea>
+
+                </div>
+
+
+                <button id="analyzeBtn" class="analyze-btn">
+
+                    <span id="buttonText">
+                        ✨ Analyze with Gemini
+                    </span>
+
+                    <span id="loader" class="loader hidden"></span>
+
+                </button>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div class="results-panel">
+
+                <div id="emptyState" class="empty-state">
+
+                    <div class="empty-icon">✉️</div>
+
+                    <h2>Your AI insights will appear here</h2>
+
+                    <p>
+                        Analyze an email to see summary,
+                        priority, tasks, security insights,
+                        smart replies and more.
+                    </p>
+
+                </div>
+
+
+                <div id="results" class="hidden">
+
+                    <!-- TOP CARDS -->
+
+                    <div class="insight-grid">
+
+                        <div class="insight-card priority-card">
+
+                            <span class="card-label">
+                                PRIORITY
+                            </span>
+
+                            <div id="priorityValue"
+                                 class="big-value">
+                                -
+                            </div>
+
+                            <p id="priorityReason"></p>
+
+                        </div>
+
+
+                        <div class="insight-card">
+
+                            <span class="card-label">
+                                CATEGORY
+                            </span>
+
+                            <div id="categoryValue"
+                                 class="big-value">
+                                -
+                            </div>
+
+                        </div>
+
+
+                        <div class="insight-card">
+
+                            <span class="card-label">
+                                SECURITY
+                            </span>
+
+                            <div id="securityValue"
+                                 class="big-value">
+                                -
+                            </div>
+
+                            <p id="securityReason"></p>
+
+                        </div>
+
+
+                        <div class="insight-card">
+
+                            <span class="card-label">
+                                SENTIMENT
+                            </span>
+
+                            <div id="sentimentValue"
+                                 class="big-value">
+                                -
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUMMARY -->
+
+                    <div class="result-card">
+
+                        <div class="section-title">
+                            <span>📝</span>
+                            AI Summary
+                        </div>
+
+                        <p id="summary"></p>
+
+                    </div>
+
+
+                    <!-- TASKS -->
+
+                    <div class="result-card">
+
+                        <div class="section-title">
+                            <span>✅</span>
+                            Action Items
+                        </div>
+
+                        <div id="tasks"></div>
+
+                    </div>
+
+
+                    <!-- DEADLINES -->
+
+                    <div class="result-card">
+
+                        <div class="section-title">
+                            <span>⏰</span>
+                            Deadlines
+                        </div>
+
+                        <div id="deadlines"></div>
+
+                    </div>
+
+
+                    <!-- CALENDAR -->
+
+                    <div class="result-card">
+
+                        <div class="section-title">
+                            <span>📅</span>
+                            Calendar Intelligence
+                        </div>
+
+                        <div id="calendar"></div>
+
+                    </div>
+
+
+                    <!-- SMART REPLY -->
+
+                    <div class="result-card reply-card">
+
+                        <div class="section-title">
+                            <span>🤖</span>
+                            Smart Reply
+                        </div>
+
+                        <div class="reply-box">
+
+                            <div class="reply-subject"
+                                 id="replySubject">
+                            </div>
+
+                            <div id="replyText"
+                                 class="reply-text">
+                            </div>
+
+                        </div>
+
+                        <button
+                            id="copyReply"
+                            class="copy-btn">
+                            📋 Copy Reply
+                        </button>
+
+                    </div>
+
+
+                    <!-- QUICK REPLIES -->
+
+                    <div class="result-card">
+
+                        <div class="section-title">
+                            <span>⚡</span>
+                            One-Click Replies
+                        </div>
+
+                        <div id="quickReplies"
+                             class="quick-replies">
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION -->
+
+                    <div class="action-banner">
+
+                        <div>
+
+                            <span class="card-label">
+                                RECOMMENDED NEXT ACTION
+                            </span>
+
+                            <h2 id="recommendedAction">
+                                -
+                            </h2>
+
+                            <p id="actionReason"></p>
+
+                        </div>
+
+                        <div class="action-icon">
+                            🎯
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOLLOW UP -->
+
+                    <div class="result-card">
+
+                        <div class="section-title">
+                            <span>🔔</span>
+                            Follow-up Intelligence
+                        </div>
+
+                        <div id="followUp"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div id="toast" class="toast">
+    Copied to clipboard!
+</div>
+
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
